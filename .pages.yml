@@ -8,3 +8,37 @@ content:
     type: file
     path: index.html
     format: code
+
+  - name: articles
+    label: مضامین اور کالم
+    type: collection
+    path: articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields:
+        - title
+        - date
+      sort:
+        - date
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: مضمون کا عنوان
+        type: string
+        required: true
+
+      - name: date
+        label: تاریخ
+        type: date
+
+      - name: summary
+        label: مختصر تعارف
+        type: text
+
+      - name: body
+        label: مکمل مضمون
+        type: rich-text

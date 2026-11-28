@@ -41,4 +41,4 @@ content:
 
       - name: body
         label: مکمل مضمون
-        type: rich-text
+        type: rich-text 

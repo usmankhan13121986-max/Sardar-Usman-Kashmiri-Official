@@ -109,7 +109,12 @@ footer strong { color:#d9b66d; }
 
 <main class="wrap">
   <h1>تمام مضامین اور تحریریں</h1>
-
+<input
+  type="search"
+  id="articleSearch"
+  placeholder="مضمون تلاش کریں..."
+  style="width:100%; padding:14px; margin-bottom:25px; border:1px solid #d9b66d; border-radius:10px; font-size:16px;"
+>
   <section class="cards" id="articles">
     <p>مضامین لوڈ ہو رہے ہیں...</p>
   </section>
@@ -180,6 +185,20 @@ async function loadArticles() {
 }
 
 loadArticles();
+  const searchBox = document.getElementById("articleSearch");
+
+searchBox.addEventListener("input", function () {
+  const searchText = this.value.trim().toLowerCase();
+  const cards = document.querySelectorAll("#articles .card");
+
+  cards.forEach(card => {
+    const articleText = card.textContent.toLowerCase();
+
+    card.style.display = articleText.includes(searchText)
+      ? ""
+      : "none";
+  });
+});
 </script>
 
 </body>

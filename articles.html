@@ -198,6 +198,20 @@ searchBox.addEventListener("input", function () {
       ? ""
       : "none";
   });
+
+  const oldMessage = document.getElementById("noResults");
+  if (oldMessage) oldMessage.remove();
+
+  const hasResults = [...cards].some(card => card.style.display !== "none");
+
+  if (!hasResults) {
+    const message = document.createElement("p");
+    message.id = "noResults";
+    message.textContent = "معذرت، آپ کی تلاش سے کوئی مضمون نہیں ملا۔";
+    message.style.textAlign = "center";
+    message.style.padding = "20px";
+    document.getElementById("articles").appendChild(message);
+  }
 });
 </script>
 

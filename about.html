@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2118">
+
+<title>میرے بارے میں | سردار عثمان کشمیری</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f2e8;
+  color: #203128;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 2;
+}
+
+header {
+  background: #0b2118;
+  color: white;
+  padding: 22px 0;
+  border-bottom: 3px solid #d9b66d;
+}
+
+.wrap {
+  width: min(950px, 92%);
+  margin: auto;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: #d9b66d;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.language-btn {
+  background: #d9b66d;
+  color: #0b2118;
+  padding: 9px 19px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0b2118, #174632);
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+  border-bottom: 4px solid #d9b66d;
+}
+
+.hero h1 {
+  color: #e5c77f;
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 17px;
+}
+
+main {
+  padding: 35px 0 50px;
+}
+
+.content-card {
+  background: white;
+  border: 1px solid #e8dfcb;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 18px #122b1d09;
+}
+
+.content-card h2 {
+  color: #174632;
+  font-size: 23px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d9b66d;
+}
+
+.content-card p {
+  margin: 8px 0;
+}
+
+.content-card ul {
+  padding-right: 24px;
+  padding-left: 24px;
+  margin-bottom: 0;
+}
+
+.content-card li {
+  margin-bottom: 7px;
+}
+
+.message {
+  text-align: center;
+  background: #0b2118;
+  color: white;
+  border: 2px solid #d9b66d;
+  border-radius: 16px;
+  padding: 28px 20px;
+  margin-top: 25px;
+}
+
+.message h2 {
+  color: #e5c77f;
+  margin-top: 0;
+}
+
+.signature {
+  color: #d9b66d;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.back-btn {
+  display: inline-block;
+  background: #d9b66d;
+  color: #0b2118;
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.back-area {
+  text-align: center;
+}
+
+footer {
+  background: #071710;
+  color: #cbd5ce;
+  text-align: center;
+  padding: 22px;
+  font-size: 14px;
+}
+
+footer strong {
+  color: #d9b66d;
+}
+
+html[dir="ltr"] .content-card ul {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .content-card {
+    padding: 19px;
+  }
+
+  .content-card h2 {
+    font-size: 20px;
+  }
+
+  .header-content {
+    justify-content: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap header-content">
+
+    <div>
+      <div class="brand">SUK OFFICIAL</div>
+      <div class="brand-name" data-ur="سردار عثمان کشمیری"
+           data-en="Sardar Usman Kashmiri">
+        سردار عثمان کشمیری
+      </div>
+    </div>
+
+    <button class="language-btn" id="languageToggle"
+      onclick="toggleLanguage()">
+      English
+    </button>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-ur="سردار عثمان کشمیری"
+        data-en="Sardar Usman Kashmiri">
+      سردار عثمان کشمیری
+    </h1>
+
+    <p data-ur="آوازِ انصاف، شعور اور کشمیر"
+       data-en="A Voice for Justice, Awareness and Kashmir">
+      آوازِ انصاف، شعور اور کشمیر
+    </p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="content-card">
+    <h2 data-ur="میرا تعارف"
+        data-en="About Me">
+      میرا تعارف
+    </h2>
+
+    <p data-ur="میرا یقین ہے کہ باشعور معاشرہ ہی اپنے حقوق، ذمہ داریوں اور بہتر مستقبل کی اہمیت کو سمجھ سکتا ہے۔ میری کوشش ہے کہ تحریر، مکالمے اور مثبت اظہارِ خیال کے ذریعے عوامی شعور، انصاف، انسانی وقار اور جمہوری اقدار کو فروغ دیا جائے۔"
+       data-en="I believe that an aware society understands the importance of its rights, responsibilities and a better future. Through writing, dialogue and positive expression, I aim to promote public awareness, justice, human dignity and democratic values.">
+      میرا یقین ہے کہ باشعور معاشرہ ہی اپنے حقوق، ذمہ داریوں اور بہتر مستقبل کی اہمیت کو سمجھ سکتا ہے۔ میری کوشش ہے کہ تحریر، مکالمے اور مثبت اظہارِ خیال کے ذریعے عوامی شعور، انصاف، انسانی وقار اور جمہوری اقدار کو فروغ دیا جائے۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="میرا مقصد اور مشن"
+        data-en="My Purpose and Mission">
+      میرا مقصد اور مشن
+    </h2>
+
+    <p data-ur="میرا مقصد کشمیر کے عوام کے بنیادی حقوق، انسانی وقار، انصاف، آزادیِ اظہار اور اپنے مستقبل کے بارے میں رائے دینے کے حق جیسے اہم موضوعات پر مثبت اور تعمیری آواز بلند کرنا ہے۔"
+       data-en="My purpose is to raise a positive and constructive voice on important issues concerning the fundamental rights of the people of Kashmir, human dignity, justice, freedom of expression and their right to have a say in their future.">
+      میرا مقصد کشمیر کے عوام کے بنیادی حقوق، انسانی وقار، انصاف، آزادیِ اظہار اور اپنے مستقبل کے بارے میں رائے دینے کے حق جیسے اہم موضوعات پر مثبت اور تعمیری آواز بلند کرنا ہے۔
+    </p>
+
+    <p data-ur="میں سمجھتا ہوں کہ معاشرے کی بہتری کے لیے تعلیم، شعور، برداشت، باہمی احترام اور پُرامن مکالمہ بنیادی اہمیت رکھتے ہیں۔"
+       data-en="I believe that education, awareness, tolerance, mutual respect and peaceful dialogue are essential for the betterment of society.">
+      میں سمجھتا ہوں کہ معاشرے کی بہتری کے لیے تعلیم، شعور، برداشت، باہمی احترام اور پُرامن مکالمہ بنیادی اہمیت رکھتے ہیں۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="مقبوضہ جموں و کشمیر کی آزادی اور حقِ خودارادیت"
+        data-en="Freedom and Right to Self-Determination in Indian-Administered Jammu and Kashmir">
+      مقبوضہ جموں و کشمیر کی آزادی اور حقِ خودارادیت
+    </h2>
+
+    <p data-ur="مقبوضہ جموں و کشمیر کے عوام کی آزادی، عزتِ نفس، بنیادی انسانی حقوق اور حقِ خودارادیت میری تحریروں کے اہم موضوعات میں شامل ہیں۔"
+       data-en="The freedom, dignity, fundamental human rights and right to self-determination of the people of Indian-administered Jammu and Kashmir are among the important subjects of my writing.">
+      مقبوضہ جموں و کشمیر کے عوام کی آزادی، عزتِ نفس، بنیادی انسانی حقوق اور حقِ خودارادیت میری تحریروں کے اہم موضوعات میں شامل ہیں۔
+    </p>
+
+    <p data-ur="میری خواہش ہے کہ کشمیری عوام کو اپنے سیاسی مستقبل کے تعین میں آزادانہ رائے اور مؤثر اختیار حاصل ہو، ان کی آواز سنی جائے اور خطے میں ایسا پُرامن مستقبل قائم ہو جہاں انسانی وقار، انصاف اور بنیادی حقوق کا احترام ہو۔"
+       data-en="I hope the people of Kashmir can freely express their views and have an effective say in determining their political future, that their voices are heard, and that a peaceful future is established in the region where human dignity, justice and fundamental rights are respected.">
+      میری خواہش ہے کہ کشمیری عوام کو اپنے سیاسی مستقبل کے تعین میں آزادانہ رائے اور مؤثر اختیار حاصل ہو، ان کی آواز سنی جائے اور خطے میں ایسا پُرامن مستقبل قائم ہو جہاں انسانی وقار، انصاف اور بنیادی حقوق کا احترام ہو۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="آزاد جموں و کشمیر میں عوامی فلاح و حقوق"
+        data-en="Public Welfare and Rights in Azad Jammu and Kashmir">
+      آزاد جموں و کشمیر میں عوامی فلاح و حقوق
+    </h2>
+
+    <p data-ur="میری دلچسپی آزاد جموں و کشمیر میں عوامی فلاح، بہتر تعلیمی و طبی سہولیات، شفاف طرزِ حکمرانی، قانون کی بالادستی، معاشی بہتری اور شہریوں کے بنیادی حقوق جیسے مثبت اور تعمیری موضوعات پر اظہارِ خیال تک محدود ہے۔"
+       data-en="My interest is limited to expressing views on positive and constructive subjects in Azad Jammu and Kashmir, including public welfare, improved education and healthcare, transparent governance, the rule of law, economic development and citizens' fundamental rights.">
+      میری دلچسپی آزاد جموں و کشمیر میں عوامی فلاح، بہتر تعلیمی و طبی سہولیات، شفاف طرزِ حکمرانی، قانون کی بالادستی، معاشی بہتری اور شہریوں کے بنیادی حقوق جیسے مثبت اور تعمیری موضوعات پر اظہارِ خیال تک محدود ہے۔
+    </p>
+
+    <p data-ur="میرا مقصد کسی ادارے یا فرد کے خلاف محاذ آرائی نہیں، بلکہ پُرامن مکالمے، باہمی احترام، جمہوری اقدار اور قانون کے دائرے میں رہتے ہوئے عوامی مسائل کی نشاندہی اور بہتری کی حوصلہ افزائی کرنا ہے۔"
+       data-en="My aim is not confrontation with any institution or individual, but to identify public issues and encourage improvement through peaceful dialogue, mutual respect, democratic values and within the framework of the law.">
+      میرا مقصد کسی ادارے یا فرد کے خلاف محاذ آرائی نہیں، بلکہ پُرامن مکالمے، باہمی احترام، جمہوری اقدار اور قانون کے دائرے میں رہتے ہوئے عوامی مسائل کی نشاندہی اور بہتری کی حوصلہ افزائی کرنا ہے۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="پاکستان کے ساتھ امن، استحکام اور خوشحالی"
+        data-en="Peace, Stability and Prosperity with Pakistan">
+      پاکستان کے ساتھ امن، استحکام اور خوشحالی
+    </h2>
+
+    <p data-ur="میرا یقین ہے کہ ایک مضبوط، مستحکم، پُرامن اور خوشحال پاکستان خطے کے امن، استحکام اور عوام کے بہتر مستقبل کے لیے نہایت اہم ہے۔"
+       data-en="I believe that a strong, stable, peaceful and prosperous Pakistan is very important for regional peace, stability and a better future for the people.">
+      میرا یقین ہے کہ ایک مضبوط، مستحکم، پُرامن اور خوشحال پاکستان خطے کے امن، استحکام اور عوام کے بہتر مستقبل کے لیے نہایت اہم ہے۔
+    </p>
+
+    <p data-ur="پاکستان کی ترقی، سلامتی، معاشی استحکام اور قومی یکجہتی کو اہمیت دینا ایک مثبت اور تعمیری سوچ کا حصہ ہے۔ میری خواہش ہے کہ خطے میں باہمی احترام، امن اور ترقی کے ایسے راستے فروغ پائیں جن سے عوام کی خوشحالی اور بہتر مستقبل ممکن ہو۔"
+       data-en="Valuing Pakistan's development, security, economic stability and national unity is part of a positive and constructive outlook. I hope that mutual respect, peace and development will be promoted across the region in ways that support public well-being and a better future.">
+      پاکستان کی ترقی، سلامتی، معاشی استحکام اور قومی یکجہتی کو اہمیت دینا ایک مثبت اور تعمیری سوچ کا حصہ ہے۔ میری خواہش ہے کہ خطے میں باہمی احترام، امن اور ترقی کے ایسے راستے فروغ پائیں جن سے عوام کی خوشحالی اور بہتر مستقبل ممکن ہو۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="میرا طرزِ فکر اور مؤقف"
+        data-en="My Approach and Perspective">
+      میرا طرزِ فکر اور مؤقف
+    </h2>
+
+    <p data-ur="میں اختلافِ رائے کو معاشرتی اور جمہوری عمل کا فطری حصہ سمجھتا ہوں۔ میرے نزدیک تنقید کا مقصد اصلاح، مکالمے کا مقصد سمجھ بوجھ اور اجتماعی کوشش کا مقصد بہتر معاشرہ ہونا چاہیے۔"
+       data-en="I consider differences of opinion a natural part of social and democratic life. In my view, the purpose of criticism should be improvement, the purpose of dialogue should be understanding, and the purpose of collective effort should be a better society.">
+      میں اختلافِ رائے کو معاشرتی اور جمہوری عمل کا فطری حصہ سمجھتا ہوں۔ میرے نزدیک تنقید کا مقصد اصلاح، مکالمے کا مقصد سمجھ بوجھ اور اجتماعی کوشش کا مقصد بہتر معاشرہ ہونا چاہیے۔
+    </p>
+
+    <p data-ur="میں غیر مصدقہ خبروں، ذاتی حملوں اور نفرت انگیز گفتگو کے بجائے مستند معلومات، دلیل، برداشت اور ذمہ دارانہ اظہارِ خیال کو اہمیت دیتا ہوں۔"
+       data-en="Rather than unverified news, personal attacks and hateful speech, I value reliable information, reason, tolerance and responsible expression.">
+      میں غیر مصدقہ خبروں، ذاتی حملوں اور نفرت انگیز گفتگو کے بجائے مستند معلومات، دلیل، برداشت اور ذمہ دارانہ اظہارِ خیال کو اہمیت دیتا ہوں۔
+    </p>
+  </section>
+
+  <section class="content-card">
+    <h2 data-ur="میری بنیادی ترجیحات"
+        data-en="My Key Priorities">
+      میری بنیادی ترجیحات
+    </h2>
+
+    <ul>
+      <li data-ur="کشمیری عوام کے بنیادی انسانی حقوق اور حقِ خودارادیت"
+          data-en="Fundamental human rights and the right to self-determination of the people of Kashmir">
+        کشمیری عوام کے بنیادی انسانی حقوق اور حقِ خودارادیت
+      </li>
+
+      <li data-ur="مقبوضہ جموں و کشمیر کے عوام کے لیے آزادی، امن اور انصاف کی حمایت"
+          data-en="Supporting freedom, peace and justice for the people of Indian-administered Jammu and Kashmir">
+        مقبوضہ جموں و کشمیر کے عوام کے لیے آزادی، امن اور انصاف کی حمایت
+      </li>
+
+      <li data-ur="آزاد جموں و کشمیر میں عوامی فلاح اور شہری حقوق"
+          data-en="Public welfare and citizens' rights in Azad Jammu and Kashmir">
+        آزاد جموں و کشمیر میں عوامی فلاح اور شہری حقوق
+      </li>
+
+      <li data-ur="پاکستان کا استحکام، سلامتی، ترقی اور قومی یکجہتی"
+          data-en="Pakistan's stability, security, development and national unity">
+        پاکستان کا استحکام، سلامتی، ترقی اور قومی یکجہتی
+      </li>
+
+      <li data-ur="ایک مضبوط اور مستحکم پاکستان کو خطے کے امن و بہتر مستقبل کی اہم ضمانت سمجھنا"
+          data-en="Considering a strong and stable Pakistan an important assurance for regional peace and a better future">
+        ایک مضبوط اور مستحکم پاکستان کو خطے کے امن و بہتر مستقبل کی اہم ضمانت سمجھنا
+      </li>
+
+      <li data-ur="تعلیم، صحت اور سماجی ترقی"
+          data-en="Education, healthcare and social development">
+        تعلیم، صحت اور سماجی ترقی
+      </li>
+
+      <li data-ur="جمہوری اقدار، قانون کی بالادستی اور آزادیِ اظہار"
+          data-en="Democratic values, the rule of law and freedom of expression">
+        جمہوری اقدار، قانون کی بالادستی اور آزادیِ اظہار
+      </li>
+
+      <li data-ur="باہمی احترام، اتحاد اور پُرامن مکالمہ"
+          data-en="Mutual respect, unity and peaceful dialogue">
+        باہمی احترام، اتحاد اور پُرامن مکالمہ
+      </li>
+    </ul>
+  </section>
+
+  <section class="message">
+    <h2 data-ur="میرا پیغام"
+        data-en="My Message">
+      میرا پیغام
+    </h2>
+
+    <p data-ur="میرا یقین ہے کہ مثبت تبدیلی کا راستہ شعور، اتحاد، برداشت اور پُرامن جدوجہد سے گزرتا ہے۔ اختلاف کے باوجود ایک دوسرے کا احترام اور اجتماعی مفاد کو مقدم رکھنا ایک بہتر معاشرے کی بنیاد ہے۔"
+       data-en="I believe that positive change comes through awareness, unity, tolerance and peaceful efforts. Respecting one another despite differences and giving priority to the collective good are the foundations of a better society.">
+      میرا یقین ہے کہ مثبت تبدیلی کا راستہ شعور، اتحاد، برداشت اور پُرامن جدوجہد سے گزرتا ہے۔ اختلاف کے باوجود ایک دوسرے کا احترام اور اجتماعی مفاد کو مقدم رکھنا ایک بہتر معاشرے کی بنیاد ہے۔
+    </p>
+
+    <div class="signature"
+      data-ur="اتحاد • نظم و ضبط • پُرامن جدوجہد"
+      data-en="Unity • Discipline • Peaceful Struggle">
+      اتحاد • نظم و ضبط • پُرامن جدوجہد
+    </div>
+
+    <p data-ur="بقلم: سردار عثمان کشمیری"
+       data-en="Written by: Sardar Usman Kashmiri">
+      بقلم: سردار عثمان کشمیری
+    </p>
+  </section>
+
+  <div class="back-area">
+    <a class="back-btn" href="index.html"
+       data-ur="← ہوم پیج پر واپس جائیں"
+       data-en="← Back to Home">
+      ← ہوم پیج پر واپس جائیں
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 <strong>Sardar Usman Kashmiri</strong>
+  · SUK Official
+  <span data-ur="تمام حقوق محفوظ ہیں"
+        data-en="All Rights Reserved">
+    تمام حقوق محفوظ ہیں
+  </span>
+</footer>
+
+<script>
+let currentLanguage = "ur";
+
+function toggleLanguage() {
+  const elements = document.querySelectorAll("[data-ur][data-en]");
+  const button = document.getElementById("languageToggle");
+
+  if (currentLanguage === "ur") {
+    currentLanguage = "en";
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+    button.textContent = "اردو";
+  } else {
+    currentLanguage = "ur";
+    document.documentElement.lang = "ur";
+    document.documentElement.dir = "rtl";
+    button.textContent = "English";
+  }
+
+  elements.forEach(element => {
+    element.textContent = element.getAttribute(
+      "data-" + currentLanguage
+    );
+  });
+}
+</script>
+
+</body>
+</html>

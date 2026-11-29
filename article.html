@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2118">
+<title>مضمون | سردار عثمان کشمیری</title>
+
+<style>
+:root {
+  --forest:#0b2118;
+  --green:#174632;
+  --gold:#d9b66d;
+  --cream:#f6f2e8;
+  --ink:#203128;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:2;
+}
+
+header {
+  background:var(--forest);
+  color:white;
+  padding:20px;
+  border-bottom:2px solid var(--gold);
+}
+
+.wrap {
+  width:min(850px,92%);
+  margin:auto;
+}
+
+.brand {
+  color:var(--gold);
+  font-weight:bold;
+  font-size:20px;
+}
+
+main { padding:35px 0; }
+
+.article {
+  background:white;
+  border:1px solid #e8dfcb;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:0 8px 25px #122b1d09;
+}
+
+h1 {
+  color:var(--green);
+  font-size:clamp(24px,5vw,34px);
+  line-height:1.6;
+  margin:0 0 12px;
+}
+
+.date {
+  color:#777;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:15px;
+  margin-bottom:25px;
+}
+
+.article-body p {
+  margin:0 0 20px;
+  font-size:17px;
+  white-space:pre-wrap;
+}
+
+.back {
+  display:inline-block;
+  margin-top:25px;
+  padding:10px 22px;
+  background:var(--gold);
+  color:var(--forest);
+  border-radius:25px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+footer {
+  background:#071710;
+  color:#cbd5ce;
+  text-align:center;
+  padding:22px;
+}
+
+footer strong { color:var(--gold); }
+
+#message {
+  text-align:center;
+  padding:30px;
+}
+
+@media(max-width:600px) {
+  .article { padding:20px; }
+  .article-body p { font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">SUK OFFICIAL</div>
+    <div>سردار عثمان کشمیری</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="article">
+    <h1 id="title">مضمون لوڈ ہو رہا ہے...</h1>
+    <div class="date" id="date"></div>
+    <div class="article-body" id="body"></div>
+    <div id="message"></div>
+
+    <a class="back" href="index.html#articles">
+      واپس مضامین کی طرف
+    </a>
+  </article>
+</main>
+
+<footer>
+  © 2026 <strong>Sardar Usman Kashmiri</strong>
+  · SUK Official · تمام حقوق محفوظ ہیں
+</footer>
+
+<script>
+async function loadArticle() {
+  const params = new URLSearchParams(location.search);
+  const filename = params.get("file");
+
+  const title = document.getElementById("title");
+  const date = document.getElementById("date");
+  const body = document.getElementById("body");
+  const message = document.getElementById("message");
+
+  if (!filename || !/^[a-zA-Z0-9._-]+\.md$/.test(filename)) {
+    title.textContent = "مضمون دستیاب نہیں";
+    message.textContent = "براہِ کرم ہوم پیج سے مضمون منتخب کریں۔";
+    return;
+  }
+
+  const url =
+    "https://raw.githubusercontent.com/usmankhan13121986-max/Sardar-Usman-Kashmiri-Official/main/articles/" +
+    encodeURIComponent(filename);
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Article not found");
+
+    const markdown = await response.text();
+
+    const parts = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+
+    if (!parts) throw new Error("Invalid article format");
+
+    const front = parts[1];
+    const content = parts[2];
+
+    const titleMatch = front.match(/^title:\s*(.+)$/m);
+    const dateMatch = front.match(/^date:\s*(.+)$/m);
+
+    title.textContent = titleMatch
+      ? titleMatch[1].trim()
+      : "بلا عنوان";
+
+    date.textContent = dateMatch
+      ? dateMatch[1].trim()
+      : "";
+
+    content.split(/\n\s*\n/).forEach(paragraph => {
+      const text = paragraph.trim();
+      if (!text) return;
+
+      const p = document.createElement("p");
+      p.textContent = text;
+      body.appendChild(p);
+    });
+
+  } catch (error) {
+    title.textContent = "مضمون لوڈ نہیں ہو سکا";
+    message.textContent = "براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔";
+  }
+}
+
+loadArticle();
+</script>
+
+</body>
+</html>

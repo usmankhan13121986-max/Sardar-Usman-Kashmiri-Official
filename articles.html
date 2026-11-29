@@ -156,7 +156,7 @@ async function loadArticles() {
 
       const card = document.createElement("article");
       card.className = "card";
-
+card.dataset.search = markdown.toLowerCase();
       const heading = document.createElement("h2");
       heading.textContent = title;
 
@@ -192,7 +192,7 @@ searchBox.addEventListener("input", function () {
   const cards = document.querySelectorAll("#articles .card");
 
   cards.forEach(card => {
-    const articleText = card.textContent.toLowerCase();
+    const articleText = (card.dataset.search + " " + card.textContent).toLowerCase();
 
     card.style.display = articleText.includes(searchText)
       ? ""

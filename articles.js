@@ -41,10 +41,9 @@ async function loadArticles() {
 
       const link = document.createElement("a");
       link.className = "btn primary";
-      link.href = "https://github.com/usmankhan13121986-max/Sardar-Usman-Kashmiri-Official/blob/main/articles/" + encodeURIComponent(file.name);
+      link.href = "article.html?file=" + encodeURIComponent(file.name);
       link.textContent = "مکمل مضمون پڑھیں";
-      link.target = "_blank";
-      link.rel = "noopener";
+      
 
       card.append(heading, dateText, paragraph, link);
       articlesContainer.prepend(card);

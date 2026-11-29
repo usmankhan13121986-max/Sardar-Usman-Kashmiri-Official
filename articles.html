@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2118">
+<title>تمام مضامین | سردار عثمان کشمیری</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#f6f2e8;
+  color:#203128;
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:2;
+}
+
+header {
+  background:#0b2118;
+  color:white;
+  padding:22px;
+  border-bottom:2px solid #d9b66d;
+}
+
+.wrap {
+  width:min(900px,92%);
+  margin:auto;
+}
+
+.brand {
+  color:#d9b66d;
+  font-size:21px;
+  font-weight:bold;
+}
+
+main { padding:35px 0; }
+
+h1 {
+  color:#174632;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.cards {
+  display:grid;
+  gap:20px;
+}
+
+.card {
+  background:white;
+  border:1px solid #e8dfcb;
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 5px 18px #122b1d09;
+}
+
+.card h2 {
+  color:#174632;
+  margin:0 0 8px;
+  font-size:22px;
+}
+
+.card small {
+  color:#777;
+}
+
+.card p {
+  margin:10px 0 18px;
+}
+
+.btn {
+  display:inline-block;
+  background:#d9b66d;
+  color:#0b2118;
+  padding:8px 20px;
+  border-radius:25px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.back {
+  display:inline-block;
+  margin-top:28px;
+  color:#174632;
+  font-weight:bold;
+}
+
+footer {
+  background:#071710;
+  color:#cbd5ce;
+  text-align:center;
+  padding:22px;
+}
+
+footer strong { color:#d9b66d; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">SUK OFFICIAL</div>
+    <div>سردار عثمان کشمیری</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>تمام مضامین اور تحریریں</h1>
+
+  <section class="cards" id="articles">
+    <p>مضامین لوڈ ہو رہے ہیں...</p>
+  </section>
+
+  <a class="back" href="index.html">← ہوم پیج پر واپس جائیں</a>
+</main>
+
+<footer>
+  © 2026 <strong>Sardar Usman Kashmiri</strong>
+  · SUK Official · تمام حقوق محفوظ ہیں
+</footer>
+
+<script>
+const API =
+"https://api.github.com/repos/usmankhan13121986-max/Sardar-Usman-Kashmiri-Official/contents/articles";
+
+async function loadArticles() {
+  const container = document.getElementById("articles");
+
+  try {
+    const response = await fetch(API);
+    if (!response.ok) throw new Error();
+
+    const files = await response.json();
+
+    const markdownFiles = files
+      .filter(file => file.name.endsWith(".md"))
+      .sort((a,b) => b.name.localeCompare(a.name));
+
+    container.innerHTML = "";
+
+    for (const file of markdownFiles) {
+      const result = await fetch(file.download_url);
+      const markdown = await result.text();
+
+      const title = markdown.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || "بلا عنوان";
+      const date = markdown.match(/^date:\s*(.+)$/m)?.[1]?.trim() || "";
+      const summary = markdown.match(/^summary:\s*["']?(.+?)["']?\s*$/m)?.[1] || "";
+
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = title;
+
+      const dateText = document.createElement("small");
+      dateText.textContent = date;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = summary;
+
+      const link = document.createElement("a");
+      link.className = "btn";
+      link.href = "article.html?file=" + encodeURIComponent(file.name);
+      link.textContent = "مکمل مضمون پڑھیں";
+
+      card.append(heading,dateText,paragraph,link);
+      container.appendChild(card);
+    }
+
+    if (!markdownFiles.length) {
+      container.textContent = "ابھی کوئی مضمون موجود نہیں۔";
+    }
+
+  } catch (error) {
+    container.textContent = "مضامین لوڈ نہیں ہو سکے۔ براہِ کرم دوبارہ کوشش کریں۔";
+  }
+}
+
+loadArticles();
+</script>
+
+</body>
+</html>

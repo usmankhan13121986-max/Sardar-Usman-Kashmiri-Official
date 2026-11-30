@@ -176,7 +176,28 @@ async function loadArticle() {
     date.textContent = dateMatch
       ? dateMatch[1].trim()
       : "";
+    const imageMatch = front.match(/^image:\s*(.+)$/m);
 
+    if (imageMatch) {
+      let imagePath = imageMatch[1].trim().replace(/^["']|["']$/g, "");
+
+      const imageUrl = imagePath.startsWith("http")
+        ? imagePath
+        : "https://raw.githubusercontent.com/usmankhan13121986-max/Sardar-Usman-Kashmiri-Official/main/" +
+          imagePath.replace(/^\/+/, "");
+
+      const img = document.createElement("img");
+      img.src = imageUrl;
+      img.alt = title.textContent;
+      img.style.width = "100%";
+      img.style.maxWidth = "750px";
+      img.style.height = "auto";
+      img.style.display = "block";
+      img.style.margin = "20px auto";
+      img.style.borderRadius = "12px";
+
+      body.parentNode.insertBefore(img, body);
+    }
     content.split(/\n\s*\n/).forEach(paragraph => {
       const text = paragraph.trim();
       if (!text) return;

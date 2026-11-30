@@ -42,3 +42,6 @@ content:
       - name: body
         label: مکمل مضمون
         type: rich-text 
+      - name: image
+        label: مضمون کی تصویر
+        type: image
